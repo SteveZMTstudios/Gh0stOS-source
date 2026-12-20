@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!-- apache-index-notes
+  Apache 风格目录索引模板，由 .github/scripts/generate-indexes.js 为每个目录生成 index.html。
+
+  识别规则：以本文件开头的 HTML 4.01 Strict DOCTYPE 开头的 index.html 视为自动生成、可覆盖；
+  其它写法的 index.html 视为手写页面，不覆盖。手写页面不要用这个 DOCTYPE。
+  本说明注释只留在模板里，生成器会把它从输出的 index.html 中移除。
+
+  占位符（生成器需全局替换，每处都替换）：
+    PATH            目录路径，写入 <title> 和 <h1>，例如 / 或 /change-password/
+    ICON_BASE       指向图标集的相对前缀，例如 assets/icons/ 或 ../assets/icons/
+    ROWS            条目行，生成器插入到 <tbody> 内，每个文件/目录一行
+    SERVER_SOFTWARE 页脚显示的服务器软件，例如 Apache/2.4.66 (Ubuntu)
+    SERVER_NAME     页脚显示的主机名
+    SERVER_PORT     页脚显示的端口
+
+  版式：与 mod_autoindex 的实际输出一致 —— 只用 valign/align 属性和 <hr> 分隔，不声明任何 CSS。
+
+  条目行约定（排序脚本读取这些属性）：
+    data-name   用于 Name 列排序的显示名（忽略大小写、自然数字序）
+    data-mtime  最后修改时间，Unix 秒
+    data-size   字节数；目录留空（显示为 "-"）
+    data-desc   可选的描述文本
+    data-fixed  可选；带此属性的行（./ 和 ../）按生成顺序固定在最上面，不参与排序
+
+  单行示例：
+    <tr data-name="change-password/" data-mtime="1768915680" data-size="">
+      <td valign="top"><img src="assets/icons/folder.gif" alt="[DIR]"></td>
+      <td><a href="change-password/">change-password/</a></td>
+      <td align="right">2026-01-20 18:48</td>
+      <td align="right">-</td>
+      <td>&nbsp;</td>
+    </tr>
+-->
+<html>
+ <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BKKFYGH94N"></script>
+  <script>
+  function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-BKKFYGH94N");
+  </script>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Index of {{PATH}}</title>
+ </head>
+ <body>
+<h1>Index of {{PATH}}</h1>
+  <table>
+   <thead>
+   <tr><th valign="top"><img src="{{ICON_BASE}}blank.gif" alt="[ICO]"></th><th><a href="?C=N;O=D" data-col="N">Name</a></th><th><a href="?C=M;O=A" data-col="M">Last modified</a></th><th><a href="?C=S;O=A" data-col="S">Size</a></th><th><a href="?C=D;O=A" data-col="D">Description</a></th></tr>
+   <tr><th colspan="5"><hr></th></tr>
+   </thead>
+   <tfoot>
+   <tr><th colspan="5"><hr></th></tr>
+   </tfoot>
+   <tbody>
+{{ROWS}}
+   </tbody>
+  </table>
+<address>{{SERVER_SOFTWARE}} Server at {{SERVER_NAME}} Port {{SERVER_PORT}}</address>
+<script>
+!function(){"use strict";function t(t){var e=window.location.search||"",r=RegExp("[?&;]"+t+"=([^;&]*)").exec(e);if(!r)return"";var a=r[1];try{a=decodeURIComponent(a)}catch(n){}return a.toUpperCase()}function e(t){return null==t?"":String(t)}function r(t,r){t=e(t).toLowerCase(),r=e(r).toLowerCase();for(var a,n,o,i,u=0,h=0;u<t.length&&h<r.length;){if(a=t.charCodeAt(u),n=r.charCodeAt(h),a>=48&&a<=57&&n>=48&&n<=57){for(o=0,i=0;u<t.length&&t.charCodeAt(u)>=48&&57>=t.charCodeAt(u);)o=10*o+(t.charCodeAt(u)-48),u+=1;for(;h<r.length&&r.charCodeAt(h)>=48&&57>=r.charCodeAt(h);)i=10*i+(r.charCodeAt(h)-48),h+=1;if(o!==i)return o<i?-1:1;continue}if(a!==n)return a<n?-1:1;u+=1,h+=1}return u<t.length?1:h<r.length?-1:0}var a,n=document.getElementsByTagName("table"),o=n.length?n[0]:null;if(o&&o.tBodies&&0!==o.tBodies.length){var i=o.tBodies[0],u=i.rows,h=[],l=[];for(a=0;a<u.length;a+=1)null!==u[a].getAttribute("data-fixed")?h.push(u[a]):l.push(u[a]);var d=t("C");"N"!==d&&"M"!==d&&"S"!==d&&"D"!==d&&(d="N");var g="D"===t("O")?"D":"A";for(l.sort(function(t,e){var a,n=A(t,d),o=A(e,d);return 0===(a="M"===d||"S"===d?n<o?-1:n>o?1:0:r(n,o))&&(a=r(t.getAttribute("data-name"),e.getAttribute("data-name"))),"D"===g?-a:a}),a=0;a<h.length;a+=1)i.appendChild(h[a]);for(a=0;a<l.length;a+=1)i.appendChild(l[a]);var c=document.getElementsByTagName("a");for(a=0;a<c.length;a+=1){var f=c[a].getAttribute("data-col");if("N"===f||"M"===f||"S"===f||"D"===f){var _=f===d&&"A"===g?"D":"A";c[a].setAttribute("href","?C="+f+";O="+_)}}}function A(t,r){if("M"===r)return parseInt(t.getAttribute("data-mtime"),10)||0;if("S"===r){var a=t.getAttribute("data-size");return null===a||""===a?-1:parseInt(a,10)||0}return"D"===r?e(t.getAttribute("data-desc")):e(t.getAttribute("data-name"))}}();
+</script>
+ </body>
+</html>
