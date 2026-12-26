@@ -1,10 +1,10 @@
 name: mirror
 
 on:
-  schedule:
-    # Upstream re-signs daily at 04:17 UTC; run a little later.
-    - cron: '23 5 * * *'
+  # Passive sync: no schedule. Run on demand or when dispatched externally.
   workflow_dispatch:
+  repository_dispatch:
+    types: [mirror]
   push:
     branches: [main]
 
@@ -26,6 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Mirror Gh0st OS apt repository
+        env:
+          PREV_STATE_URL: https://stevezmt.top/Gh0stOS-source/.mirror-state.json
+          PREV_BASE: https://stevezmt.top/Gh0stOS-source/apt
+          SYNC_STATUS_PATH: site/sync-status.json
+          MIRROR_STATE_PATH: site/.mirror-state.json
         run: python3 mirror.py site/apt
       - name: Add directory index template, icons and generate listings
         env:
