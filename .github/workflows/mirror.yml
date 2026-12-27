@@ -1,7 +1,9 @@
 name: mirror
 
 on:
-  # Passive sync: no schedule. Run on demand or when dispatched externally.
+  schedule:
+    # Upstream re-signs daily at 04:17 UTC; run a little later.
+    - cron: '23 5 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [mirror]
